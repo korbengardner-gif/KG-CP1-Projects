@@ -2,6 +2,12 @@
 import turtle as t
 import time as t
 
+def clear_terminal():
+    """clears the extra stuff from the terminal"""
+    print("\033[H\033[J", end="")
+
+clear_terminal()
+
 """
 def typer_print(text: str, end = "\n"):"""
 
@@ -95,3 +101,79 @@ avatar = {
 print(avatar["Fire"]["Iroh"])
 print(avatar.get("Earth").get("Cabbage Merchant"))
 print(avatar["Water"]["Sokka"])"""
+
+
+
+
+
+
+
+print("                                                                                                                                               /")
+print("                                                                                                                                              / ")
+print("                                                                                                                                             /  ")
+print("                                                                                                                                            /   ")
+print("                                                                                                                                           /    ")
+print("                                                                                                                                          /     ")
+print("                                                                                                                                         /      ")
+print("                                                                                                                                        /       ")
+print("                                                                                                                                       /        ")
+print("                                                                                                                                      /         ")
+print("                                                                                                                                     /          ")
+print("                                                                                                                                    /           ")
+print("                                                                                                                                   /            ")
+print("                                                                                                                                  /             ")
+print("                                                                                                                                 /              ")
+print("                                                                                                                                /               ")
+print("                                                                                                                               /                ")
+print("                                                                                                                              /                 ")
+print("                                                                                                                             /                  ")
+print("                                                                                                                            /                   ")
+print("                                                                                                                           /                    ")
+print("                                                                                                                          /                     ")
+print("                                                                                                                         /                      ")
+print("                                                                                                                        /                       ")
+print("                                                                                                                       /                        ")
+print("                                                                                                                      /                         ")
+print("                                                                                                                     /                          ")
+print("                                                                                                                    /                           ")
+print("                                                                                                                   /                            ")
+print("                                                                                                                  /                             ")
+print("                                                                                                                 /                              ")
+print("                                                                                                                /                               ")
+print("                                                                                                               /                                ")
+print("                                                                                                              /                                 ")
+print("                                                                                                             /                                  ")
+print("                                                                                                            /                                   ")
+print("                                                                                                           /                                    ")
+print("                                                                                                          /                                     ")
+print("                                                                                                         /                                      ")
+print("                                                                                                        /                                       ")
+print("                                                                                                       /                                        ")
+print("                                                                                                      /                                         ")
+print("                                                                                                     /                                          ")
+print("                                                                                                    /                                           ")
+print("                                                                                                   /                                            ")
+print("                                                                                                  /                                             ")
+print("                                                                                                 /                                              ")
+print("                                                                                                /                                               ")
+print("                                                                                               /                                                ")
+print("                                                                                              /                                                 ")
+print("                                                                                             /                                                  ")
+print("                                                                                            /                                                   ")
+print("                                                                                           /                                                    ")
+print("                                                                                          /                                                     ")
+print("                                                                                         /                                                      ")
+print("                                                                                        /                                                       ")
+print("                                                                                       /                                                        ")
+print("                                                                                      /                                                         ")
+print("                                                                                     /                                                          ")
+print("                                                                                    /                                                           ")
+print("                                                                                   /                                                            ")
+print("                                                                                  /                                                             ")
+print("                                                                                 /                                                              ")
+print("                                                                                /                                                               ")
+print("                                                                               /                                                                ")
+print("                                                                              /                                                                 ")
+print("                                                                             /                                                                  ")
+print("                                                                            /                                                                   ")
+print("                                                                           /                                                                    ")
