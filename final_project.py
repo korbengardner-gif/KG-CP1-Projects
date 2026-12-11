@@ -32,7 +32,7 @@ def clear_terminal():
 clear_terminal()
 
 
-def slow_print(text, delay=0.05, punctuation_delay=0.1):
+def slow_print(text, delay=0.01, punctuation_delay=0.1):
     """Prints text one character at a time with a short pause."""
     for letter in text:
         print(letter, end="", flush=True)
@@ -200,14 +200,12 @@ def kitchen(random_rooms):
     """the room right of the dining room"""
     slow_print("Copper pots hang above a cold iron stove. A chopping block rests on the center island, and the faint scent of bitter almonds lingers in the air.")
     while True:
-        user_action = input("What would you like to do. (Observe room, go left, go right, go up, go down)").strip().lower()
+        user_action = input("What would you like to do. (Observe room, go left,go up, go down)").strip().lower()
         if user_action == "observe room":
             if not check_clue(6, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
         elif user_action == "go left":
             return "left"
-        elif user_action == "go right":
-            return "right"
         elif user_action == "go up":
             return "up"
         elif user_action == "go down":
@@ -221,7 +219,7 @@ def courtyard(random_rooms):
     global has_stairs_key
     slow_print("Cold night air hits your face in the overgrown stone courtyard. Ivy climbs the brick walls, and moonlight reflects off a cracked marble fountain in the center.")
     while True:
-        user_action = input("What would you like to do. (Observe room, go left, go down)").strip().lower()
+        user_action = input("What would you like to do. (Observe room, enter library, enter dining room)").strip().lower()
         if user_action == "observe room":
             found_clue = check_clue(7, random_rooms)
             if not has_stairs_key:
@@ -229,10 +227,10 @@ def courtyard(random_rooms):
                 slow_print("Glinting beneath the dead leaves inside the dry fountain, you spot a heavy iron key. You picked up the Stairs Key!")
             elif not found_clue:
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
-        elif user_action == "go left":
-            return "left"
-        elif user_action == "go down":
-            return "down"
+        elif user_action == "enter library":
+            return "enter library"
+        elif user_action == "enter dining room":
+            return "enter dining room"
         else:
             slow_print("That isn't an option. Maybe you typed it wrong")
 
@@ -245,7 +243,7 @@ def stairs_up(random_rooms):
     else:
         slow_print("A sweeping grand staircase rises into the shadows of the upper floor. The heavy wrought-iron security gate sits wide open.")
     while True:
-        user_action = input("What would you like to do. (Observe room, go upstairs, go left)").strip().lower()
+        user_action = input("What would you like to do. (Observe room, go upstairs, go down)").strip().lower()
         if user_action == "observe room":
             found_clue = check_clue(8, random_rooms)
             if has_stairs_key and not stair_unlocked:
@@ -258,8 +256,8 @@ def stairs_up(random_rooms):
                 return "upstairs"
             else:
                 slow_print("The wrought-iron gate is locked tight. You need to find the key and unlock it before heading upstairs.")
-        elif user_action == "go left":
-            return "left"
+        elif user_action == "go down":
+            return "down"
         else:
             slow_print("That isn't an option. Maybe you typed it wrong")
 
@@ -268,12 +266,12 @@ def stairs_down(random_rooms):
     """the stairs to go down"""
     slow_print("You stand at the top of the grand staircase. The floorboards creak beneath your boots, and a cold draft blows down the upstairs corridor.")
     while True:
-        user_action = input("What would you like to do. (Observe room, go left, go downstairs)").strip().lower()
+        user_action = input("What would you like to do. (Observe room, exit room, go downstairs)").strip().lower()
         if user_action == "observe room":
             if not check_clue(9, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
-        elif user_action == "go left":
-            return "left"
+        elif user_action == "exit room":
+            return "exit room"
         elif user_action == "go downstairs":
             return "downstairs"
         else:
@@ -285,7 +283,7 @@ def display_room(random_rooms):
     global has_gun
     slow_print("Glass display cases line the walls, showcasing antique blades, shields, and firearms from centuries past. One central case has its glass cover cracked open.")
     while True:
-        user_action = input("What would you like to do. (Observe room, go left, go right, go up, go down)").strip().lower()
+        user_action = input("What would you like to do. (Observe room, go left, go up, go down)").strip().lower()
         if user_action == "observe room":
             found_clue = check_clue(10, random_rooms)
             if not has_gun:
@@ -295,8 +293,6 @@ def display_room(random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
         elif user_action == "go left":
             return "left"
-        elif user_action == "go right":
-            return "right"
         elif user_action == "go up":
             return "up"
         elif user_action == "go down":
@@ -309,12 +305,16 @@ def study_room(random_rooms):
     """the room above the display room"""
     slow_print("A massive oak desk dominates the private study. Torn blueprints and burned letters fill the fireplace grate, and a wall safe hangs open behind a tilted painting.")
     while True:
-        user_action = input("What would you like to do. (Observe room, go down)").strip().lower()
+        user_action = input("What would you like to do. (Observe room, go down, go left, go right)").strip().lower()
         if user_action == "observe room":
             if not check_clue(11, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
         elif user_action == "go down":
             return "down"
+        elif user_action == "go left":
+            return "left"
+        elif user_action == "go right":
+            return "right"
         else:
             slow_print("That isn't an option. Maybe you typed it wrong")
 
@@ -350,14 +350,14 @@ def observatory(random_rooms):
     """the room left of display room"""
     slow_print("A domed glass ceiling reveals the storm clouds above. A brass telescope points toward the horizon, surrounded by star charts covered in frantic red ink.")
     while True:
-        user_action = input("What would you like to do. (Observe room, go right, go down)").strip().lower()
+        user_action = input("What would you like to do. (Observe room, go right, go up)").strip().lower()
         if user_action == "observe room":
             if not check_clue(13, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
         elif user_action == "go right":
             return "right"
-        elif user_action == "go down":
-            return "down"
+        elif user_action == "go up":
+            return "up"
         else:
             slow_print("That isn't an option. Maybe you typed it wrong")
 
@@ -367,7 +367,7 @@ def trophy_room(random_rooms):
     global password_entered, boss_key_used
     slow_print("Mounted hunting trophies and silver cups line the wood-paneled walls. Along the south wall, a seamless stone panel hides a recessed keypad and an iron keyhole.")
     while True:
-        user_action = input("What would you like to do. (Observe room, enter password, use boss key, go up, go right, go down)").strip().lower()
+        user_action = input("What would you like to do. (Observe room, enter password, use boss key, go right, go down)").strip().lower()
         if user_action == "observe room":
             if not check_clue(14, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -387,8 +387,6 @@ def trophy_room(random_rooms):
                 slow_print("You turn the ornate Boss Key in the iron keyhole. Gears grind behind the paneling as the secret passage to the Master Bedroom slides open!")
             else:
                 slow_print("You don't have the Boss Key yet. Someone upstairs must be guarding it.")
-        elif user_action == "go up":
-            return "up"
         elif user_action == "go right":
             return "right"
         elif user_action == "go down":
@@ -439,7 +437,7 @@ def change_room(current_room, direction):
         "study_room": {"down": "observatory", "left": "trophy_room", "right": "display_room"},
         "guest_room": {"up": "display_room", "left": "observatory"},
         "observatory": {"up": "study_room", "right": "guest_room"},
-        "trophy_room": {"left": "study_room", "down": "boss_room"},
+        "trophy_room": {"right": "study_room", "down": "boss_room"},
         "boss_room": {"up": "trophy_room"},
     }
     return map_connections[current_room][direction]
@@ -475,6 +473,7 @@ def main():
         elif action == "win_game":
             current_room = "win_game"
         else:
+            clear_terminal()
             current_room = change_room(current_room, action)
 
     if player_tries == 0:
