@@ -76,7 +76,7 @@ def combat(enemy_name, enemy_health, enemy_damage, drops_boss_key=False):
         
         if player_choice == "F":
             return "dead"
-        elif player_choice == "A":
+        elif player_choice == "E":
             if has_gun:
                 attack_damage = player_damage * 3
                 enemy_health -= attack_damage
@@ -430,6 +430,7 @@ def boss_room(random_rooms):
         slow_print("The master bedroom is silent now, with the defeated mastermind lying near the window.")
     while True:
         slow_print("What would you like to do. (observe-E, up-W)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             slow_print("You search the lavish bedroom, but everything you need to escape is downstairs—head back to the foyer!")
         elif user_action == "W":
