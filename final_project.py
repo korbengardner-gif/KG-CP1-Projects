@@ -1,5 +1,6 @@
 #KG Final Project 
 
+import readchar
 import random
 import time
 
@@ -70,8 +71,8 @@ def combat(enemy_name, enemy_health, enemy_damage, drops_boss_key=False):
     current_player_health = player_health
 
     while current_player_health > 0 and enemy_health > 0:
-        slow_print("What will you do? (Attack-E, Flee-F): ").strip().upper()
-        player_choice = readchar.readkey().upper()
+        slow_print("What will you do? (Attack-E, Flee-F): ")
+        player_choice = readchar.readkey().strip().upper()
         
         if player_choice == "F":
             return "dead"
@@ -110,8 +111,8 @@ def starter_room(random_rooms):
     """This is the room that you start in and respawn in."""
     slow_print("You stand in the dimly lit foyer of Blackwood Manor. Rain lashes against the tall stained-glass windows, and the heavy oak front doors behind you are bolted shut.")
     while True:
-        slow_print("What would you like to do. (observe-E, left-A, right-D, up-W, down-S)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, left-A, right-D, up-W, down-S)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(1, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -134,8 +135,8 @@ def coat_room(random_rooms):
     """the room to the left of the starter"""
     slow_print("A narrow closet smells of damp wool and cedar. Empty hangers sway gently on a brass rack, though a single muddy trench coat hangs near the back corner.")
     while True:
-        slow_print("What would you like to do. (observe-E, right-D, up-W)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, right-D, up-W)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(2, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -151,8 +152,8 @@ def drawing_room(random_rooms):
     """the room to the right of the starter"""
     slow_print("Plush velvet armchairs surround a cold marble hearth. A half-empty glass of brandy sits on a side table beside a shattered pocket watch.")
     while True:
-        slow_print("What would you like to do. (observe-E, left-A, up-W)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, left-A, up-W)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(3, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -168,8 +169,8 @@ def dining_room(random_rooms):
     """The room above the start"""
     slow_print("A long mahogany table is set for a dinner that was never eaten. Tarnished silverware gleams under a flickering chandelier, and one chair lies overturned on the rug.")
     while True:
-        slow_print("What would you like to do. (observe-E, left-A, right-D, up-W, down-S)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, left-A, right-D, up-W, down-S)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(4, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -189,8 +190,8 @@ def library(random_rooms):
     """the room left of the dining room"""
     slow_print("Floor-to-ceiling bookshelves tower over a dusty reading desk. Scattered leather-bound volumes cover the floor, as if someone searched the shelves in a hurry.")
     while True:
-        slow_print("What would you like to do. (observe-E, right-D, up-W, down-S)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, right-D, up-W, down-S)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(5, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -208,8 +209,8 @@ def kitchen(random_rooms):
     """the room right of the dining room"""
     slow_print("Copper pots hang above a cold iron stove. A chopping block rests on the center island, and the faint scent of bitter almonds lingers in the air.")
     while True:
-        slow_print("What would you like to do. (observe-E, left-A, up-W, down-S)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, left-A, up-W, down-S)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(6, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -228,8 +229,8 @@ def courtyard(random_rooms):
     global has_stairs_key
     slow_print("Cold night air hits your face in the overgrown stone courtyard. Ivy climbs the brick walls, and moonlight reflects off a cracked marble fountain in the center.")
     while True:
-        slow_print("What would you like to do. (observe-E, down-S)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, down-S)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             found_clue = check_clue(7, random_rooms)
             if not has_stairs_key:
@@ -251,21 +252,21 @@ def stairs_up(random_rooms):
     else:
         slow_print("A sweeping grand staircase rises into the shadows of the upper floor. The heavy wrought-iron security gate sits wide open.")
     while True:
-        slow_print("What would you like to do. (observe-E, upstairs-W, down-S)").strip().upper()
-        user_action = readchar.readkey().upper()
-        if user_action == "observe":
+        slow_print("What would you like to do. (observe-E, upstairs-W, down-S)")
+        user_action = readchar.readkey().strip().upper()
+        if user_action == "E":
             found_clue = check_clue(8, random_rooms)
             if has_stairs_key and not stair_unlocked:
                 stair_unlocked = True
                 slow_print("You slide the heavy iron key into the wrought-iron gate. With a loud metallic clank, the gate swings open—the stairs to the second floor are now unlocked!")
             elif not found_clue:
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
-        elif user_action == "upstairs":
+        elif user_action == "W":
             if stair_unlocked:
                 return "upstairs"
             else:
                 slow_print("The wrought-iron gate is locked tight. You need to find the key and unlock it before heading upstairs.")
-        elif user_action == "down":
+        elif user_action == "S":
             return "down"
         else:
             slow_print("That isn't an option. Pay attention to the action options.")
@@ -275,8 +276,8 @@ def stairs_down(random_rooms):
     """the stairs to down"""
     slow_print("You stand at the top of the grand staircase. The floorboards creak beneath your boots, and a cold draft blows down the upstairs corridor.")
     while True:
-        slow_print("What would you like to do. (observe-E, exit room-S, downstairs-W)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, exit room-S, downstairs-W)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(9, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -293,8 +294,8 @@ def display_room(random_rooms):
     global has_gun
     slow_print("Glass display cases line the walls, showcasing antique blades, shields, and firearms from centuries past. One central case has its glass cover cracked open.")
     while True:
-        slow_print("What would you like to do. (observe-E, left-A, up-W, down-S)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, left-A, up-W, down-S)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             found_clue = check_clue(10, random_rooms)
             if not has_gun:
@@ -316,8 +317,8 @@ def study_room(random_rooms):
     """the room above the display room"""
     slow_print("A massive oak desk dominates the private study. Torn blueprints and burned letters fill the fireplace grate, and a wall safe hangs open behind a tilted painting.")
     while True:
-        slow_print("What would you like to do. (observe-E, down-S, left-A, right-D)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, down-S, left-A, right-D)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(11, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -346,8 +347,8 @@ def guest_room(random_rooms):
     else:
         slow_print("The guest suite is quiet now, with the defeated enforcer lying near the canopy bed.")
     while True:
-        slow_print("What would you like to do. (observe-E, left-A, up-W)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, left-A, up-W)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(12, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -363,8 +364,8 @@ def observatory(random_rooms):
     """the room left of display room"""
     slow_print("A domed glass ceiling reveals the storm clouds above. A brass telescope points toward the horizon, surrounded by star charts covered in frantic red ink.")
     while True:
-        slow_print("What would you like to do. (observe-E, right-D, up-W)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, right-D, up-W)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(13, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -381,8 +382,8 @@ def trophy_room(random_rooms):
     global password_entered, boss_key_used
     slow_print("Mounted hunting trophies and silver cups line the wood-paneled walls. Along the south wall, a seamless stone panel hides a recessed keypad and an iron keyhole.")
     while True:
-        slow_print("What would you like to do. (observe-E, enter password-Q, use boss key-F, right-D, down-S)").strip().upper()
-        user_action = readchar.readkey().upper()
+        slow_print("What would you like to do. (observe-E, enter password-Q, use boss key-F, right-D, down-S)")
+        user_action = readchar.readkey().strip().upper()
         if user_action == "E":
             if not check_clue(14, random_rooms):
                 slow_print("You search every corner of the room carefully, but find nothing useful.")
@@ -428,7 +429,7 @@ def boss_room(random_rooms):
     else:
         slow_print("The master bedroom is silent now, with the defeated mastermind lying near the window.")
     while True:
-        slow_print("What would you like to do. (observe-E, up-W)").strip().upper()
+        slow_print("What would you like to do. (observe-E, up-W)")
         if user_action == "E":
             slow_print("You search the lavish bedroom, but everything you need to escape is downstairs—head back to the foyer!")
         elif user_action == "W":
