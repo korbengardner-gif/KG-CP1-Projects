@@ -50,17 +50,18 @@ def pick_password_rooms():
 
 
 def check_clue(room_id, random_rooms):
-    """checks if the clue/password is in the current room"""
+    """Checks if a clue is in the current room"""
     global password
-    if room_id not in random_rooms:
-        return False
-    random_rooms.remove(room_id)
-    if password < len(CLUES):
-        slow_print(CLUES[password])
-        password += 1
+    if room_id in random_rooms:
+        random_rooms.remove(room_id)
+        if password < len(clues):
+            slow_print(clues[password])
+            password += 1
+        else:
+            slow_print("You already have the full password.")
+        return True
     else:
-        slow_print("You already have the full password.")
-    return True
+        return False
 
 
 def combat(enemy_name, enemy_health, enemy_damage, drops_boss_key=False):
@@ -439,54 +440,151 @@ def boss_room(random_rooms):
             slow_print("That isn't an option. Pay attention to the action options.")
 
 def change_room(current_room, direction):
-    """Takes current room and direction, returns the next room string"""
-    map_connections = {
-        "starter_room": {"up": "dining_room", "left": "coat_room", "right": "drawing_room"},
-        "coat_room": {"right": "starter_room", "up": "library"},
-        "drawing_room": {"left": "starter_room", "up": "kitchen"},
-        "dining_room": {"down": "starter_room", "left": "library", "up": "courtyard", "right": "kitchen"},
-        "library": {"down": "coat_room", "right": "dining_room", "up": "courtyard"},
-        "kitchen": {"down": "drawing_room", "left": "dining_room", "up": "stairs_up"},
-        "courtyard": {"enter library": "library", "enter dining room": "dining_room"},
-        "stairs_up": {"down": "kitchen", "upstairs": "stairs_down"},
-        "stairs_down": {"downstairs": "stairs_up", "exit room": "display_room"},
-        "display_room": {"up": "stairs_down", "down": "guest_room", "left": "study_room"},
-        "study_room": {"down": "observatory", "left": "trophy_room", "right": "display_room"},
-        "guest_room": {"up": "display_room", "left": "observatory"},
-        "observatory": {"up": "study_room", "right": "guest_room"},
-        "trophy_room": {"right": "study_room", "down": "boss_room"},
-        "boss_room": {"up": "trophy_room"},
-    }
-    return map_connections[current_room][direction]
+    # Checks which room you are in and which direction you moved, then returns the new room
+    if current_room == "starter_room":
+        if direction == "up":
+            return "dining_room"
+        elif direction == "left":
+            return "coat_room"
+        elif direction == "right":
+            return "drawing_room"
+
+    elif current_room == "coat_room":
+        if direction == "right":
+            return "starter_room"
+        elif direction == "up":
+            return "library"
+
+    elif current_room == "drawing_room":
+        if direction == "left":
+            return "starter_room"
+        elif direction == "up":
+            return "kitchen"
+
+    elif current_room == "dining_room":
+        if direction == "down":
+            return "starter_room"
+        elif direction == "left":
+            return "library"
+        elif direction == "up":
+            return "courtyard"
+        elif direction == "right":
+            return "kitchen"
+
+    elif current_room == "library":
+        if direction == "down":
+            return "coat_room"
+        elif direction == "right":
+            return "dining_room"
+        elif direction == "up":
+            return "courtyard"
+
+    elif current_room == "kitchen":
+        if direction == "down":
+            return "drawing_room"
+        elif direction == "left":
+            return "dining_room"
+        elif direction == "up":
+            return "stairs_up"
+
+    elif current_room == "courtyard":
+        if direction == "enter library":
+            return "library"
+        elif direction == "enter dining room":
+            return "dining_room"
+
+    elif current_room == "stairs_up":
+        if direction == "down":
+            return "kitchen"
+        elif direction == "upstairs":
+            return "stairs_down"
+
+    elif current_room == "stairs_down":
+        if direction == "downstairs":
+            return "stairs_up"
+        elif direction == "exit room":
+            return "display_room"
+
+    elif current_room == "display_room":
+        if direction == "up":
+            return "stairs_down"
+        elif direction == "down":
+            return "guest_room"
+        elif direction == "left":
+            return "study_room"
+
+    elif current_room == "study_room":
+        if direction == "down":
+            return "observatory"
+        elif direction == "left":
+            return "trophy_room"
+        elif direction == "right":
+            return "display_room"
+
+    elif current_room == "guest_room":
+        if direction == "up":
+            return "display_room"
+        elif direction == "left":
+            return "observatory"
+
+    elif current_room == "observatory":
+        if direction == "up":
+            return "study_room"
+        elif direction == "right":
+            return "guest_room"
+
+    elif current_room == "trophy_room":
+        if direction == "right":
+            return "study_room"
+        elif direction == "down":
+            return "boss_room"
+
+    elif current_room == "boss_room":
+        if direction == "up":
+            return "trophy_room"
+
+    return current_room
+
 
 
 def main():
     slow_print("Welcome to \n\nThe Mystery of Blackwood Manor\n\nYour player always faces north and to navigate you will use WASD\n\nHave fun!\n\n")
     time.sleep(2)
-    clear_terminal
+    clear_terminal()
     random_rooms = pick_password_rooms()
     current_room = "starter_room"
 
-    rooms = {
-        "starter_room": starter_room,
-        "coat_room": coat_room,
-        "drawing_room": drawing_room,
-        "dining_room": dining_room,
-        "library": library,
-        "kitchen": kitchen,
-        "courtyard": courtyard,
-        "stairs_up": stairs_up,
-        "stairs_down": stairs_down,
-        "display_room": display_room,
-        "study_room": study_room,
-        "guest_room": guest_room,
-        "observatory": observatory,
-        "trophy_room": trophy_room,
-        "boss_room": boss_room,
-    }
-
     while player_tries > 0 and current_room != "win_game":
-        action = rooms[current_room](random_rooms)
+        if current_room == "starter_room":
+            action = starter_room(random_rooms)
+        elif current_room == "coat_room":
+            action = coat_room(random_rooms)
+        elif current_room == "drawing_room":
+            action = drawing_room(random_rooms)
+        elif current_room == "dining_room":
+            action = dining_room(random_rooms)
+        elif current_room == "library":
+            action = library(random_rooms)
+        elif current_room == "kitchen":
+            action = kitchen(random_rooms)
+        elif current_room == "courtyard":
+            action = courtyard(random_rooms)
+        elif current_room == "stairs_up":
+            action = stairs_up(random_rooms)
+        elif current_room == "stairs_down":
+            action = stairs_down(random_rooms)
+        elif current_room == "display_room":
+            action = display_room(random_rooms)
+        elif current_room == "study_room":
+            action = study_room(random_rooms)
+        elif current_room == "guest_room":
+            action = guest_room(random_rooms)
+        elif current_room == "observatory":
+            action = observatory(random_rooms)
+        elif current_room == "trophy_room":
+            action = trophy_room(random_rooms)
+        elif current_room == "boss_room":
+            action = boss_room(random_rooms)
 
         if action == "respawn":
             current_room = "starter_room"
@@ -502,5 +600,4 @@ def main():
         slow_print("You push open the heavy oak doors and step out into the cool morning air. You solved the murder and escaped Blackwood Manor alive. YOU WIN!")
 
 
-if __name__ == "__main__":
-    main()
+main()
