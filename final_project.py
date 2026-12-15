@@ -18,7 +18,7 @@ password_entered = False
 boss_key_used = False
 exit_unlocked = False
 
-CLUES = [
+clues = [
     "Tucked behind a loose panel, you find a torn slip of paper with a single digit written in red ink: 7. (Password Pieces: 1/3)",
     "Hidden underneath an overturned object, you discover a second scrap of paper bearing the number: 3. (Password Pieces: 2/3)",
     "Wedged inside a narrow crevice, you pull out the final torn note showing the digit: 9. (Password Pieces: 3/3 — Full Code: 739)",
